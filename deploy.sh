@@ -48,14 +48,14 @@ uninstall() {
     rm -f /etc/modules-load.d/rpi-5inch-screen.conf
     info "Removed /etc/modules-load.d/rpi-5inch-screen.conf"
 
-    rm -f "/boot/dtbo/${OVERLAY_NAME}.dtbo"
+    rm -f "/boot/dtbo/overlay/${OVERLAY_NAME}.dtbo"
     info "Removed overlay from /boot/dtbo/"
 
     depmod -a "${kver}"
     info "Rebuilt module dependencies"
 
-    warn "Remember to remove '${OVERLAY_NAME}' from dtoverlay= in /boot/uEnv.txt"
-    warn "Remember to set 'enable_gsdt_auto_load=false' in /boot/uEnv.txt if needed"
+    warn "Remember to remove '${OVERLAY_NAME}' from dtoverlay= in /boot/uEnv/uEnv.txt"
+    warn "Remember to set 'enable_gsdt_auto_load=false' in /boot/uEnv/uEnv.txt if needed"
     info "Reboot to apply changes"
 }
 
@@ -107,7 +107,7 @@ EOF
     info "Installed overlay to ${dtbo_dir}/${OVERLAY_NAME}.dtbo"
 
     # --- 4. Configure uEnv.txt ---
-    local uenv="/boot/uEnv.txt"
+    local uenv="/boot/uEnv/uEnv.txt"
     if [ -f "${uenv}" ]; then
         info "Configuring ${uenv}..."
 
